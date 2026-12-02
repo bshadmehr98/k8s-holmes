@@ -21,7 +21,7 @@ M1 to M4 (the table in [design/changes/0001-initial-design.md](design/changes/00
 All four milestones are built: 1 (the engine on records, the capabilities, the models, the demo and the
 command line), 2 (the web interface and the API), 3 (reports, proposals and verification, saved and
 recurring investigations, retention) and 4 (the cluster and hosted suites, the documentation, the
-examples); `design/current.md` §19 lists what that covers; 0.1.0 is not released. Do not implement
+examples); `design/current.md` §19 lists what that covers; 0.1.0 is released (2026-12-02). Do not implement
 anything the design does not say; a gap becomes a `D-` entry or a proposed change record.
 
 ## Commands

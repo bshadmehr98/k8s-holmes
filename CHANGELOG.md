@@ -6,6 +6,8 @@ design changed is in [`design/changes/`](design/changes/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
 ### Fixed
 
 - `k8s.alert_rules` on a cluster without the PrometheusRule CRD states `cannot_answer`, as design §5.1
@@ -81,3 +83,6 @@ design changed is in [`design/changes/`](design/changes/).
   projects: the contributor rules, the Claude Code workflow (skills, hooks, reviewer agents), the GitHub
   workflows, `scripts/check.sh`, and the package skeleton with its typed errors. Nothing of the design is
   implemented yet.
+
+[Unreleased]: https://github.com/bshadmehr98/k8s-holmes/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/bshadmehr98/k8s-holmes/releases/tag/v0.1.0
