@@ -2,7 +2,8 @@
 
 ## Install
 
-Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). From a clone: `uv sync`, then `uv run k8sholmes …`.
+Python 3.11 or newer: `pip install k8sholmes` (or `uv tool install k8sholmes`), then `k8sholmes …`. From a clone
+for development: `uv sync`, then `uv run k8sholmes …`.
 Real environments need `kubectl` on the PATH; the default test suite and the demo do not.
 
 ## The home folder
