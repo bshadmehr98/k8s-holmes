@@ -33,6 +33,7 @@ jobs:
     permissions:
       contents: write # to create the tag
       actions: write # to start the release workflow
+      pull-requests: read # to read the merged pull request's title
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,15 +42,18 @@ jobs:
         id: v
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           version=$(scripts/changelog.sh latest)
           if [ -z "$version" ]; then
             echo "The changelog has no released version yet; nothing to do."
             exit 0
           fi
-          # Only a release pull request releases. Squash-merged, its title is
-          # the commit's first line; merged with a merge commit, a later line.
-          if ! printf '%s\n' "$MESSAGE" | awk -v want="Release v$version" 'index($0, want) == 1 { found = 1 } END { exit !found }'; then
+          # Only a release pull request releases: the title of the pull request
+          # this commit merged, or a line of its message (a squash merge of one
+          # commit may keep that commit's message instead of the title).
+          title=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].title // ""')
+          if ! printf '%s\n%s\n' "$title" "$MESSAGE" | awk -v want="Release v$version" 'index($0, want) == 1 { found = 1 } END { exit !found }'; then
             echo "This is not the merge of 'Release v$version'; nothing to do."
             exit 0
           fi
